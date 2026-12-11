@@ -18,3 +18,4 @@ Permettre à un étudiant de saisir son budget mensuel et ses dépenses pour con
 
 ## Utilisation
 Lancer le script avec Python : `python main.py`
+`
