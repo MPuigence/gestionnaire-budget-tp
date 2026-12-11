@@ -29,10 +29,20 @@ def saisir_depenses():
 def afficher_bilan(budget, depenses):
     total_depenses = sum(montant for _, montant in depenses)
     solde = budget - total_depenses
+
     print("\n--- Bilan du mois ---")
-    print(f"Budget initial : {budget:.2f} €")
+    if depenses:
+        for libelle, montant in depenses:
+            print(f"  * {libelle} : {montant:.2f} €")
+    else:
+        print("  Aucune dépense enregistrée.")
+
+    print(f"\nBudget initial : {budget:.2f} €")
     print(f"Total dépenses : {total_depenses:.2f} €")
     print(f"Solde restant   : {solde:.2f} €")
+
+    if solde < 0:
+        print(f"Attention : budget dépassé de {abs(solde):.2f} € !")
 
 
 def main():
@@ -43,4 +53,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
